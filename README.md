@@ -1,65 +1,95 @@
-# Clothing Brand Sales Analytics
+# Clothing Brand Sales Analysis Dashboard
 
-## Small overview
+## Overview
+An interactive Excel dashboard that analyzes the sales performance of a clothing brand with 6 stores across Egypt. Built with Power Pivot, DAX, PivotTables, and slicers, it covers sales and revenue, product performance, store performance, and customer behavior across 3,000 orders. The goal is to show what sells, where, and to whom, and to turn those insights into actions that grow sales.
 
-An interactive Excel dashboard project analyzing sales, products, stores, and customers for a clothing brand. It combines source tables and an Excel Data Model with pivot-based dashboards and recommendations. The workbook reports sales in Egyptian pounds (EGP). The dataset is generated practice data, including fictional customer details.
-
-## Business questions
-
- How do sales and order volume change by month?
- Which product categories and products contribute most to sales and units sold?
- Which stores and regions generate the highest sales and order volume?
- What do customers buy, how much do they spend, and which payment methods do they use?
- Where are the largest opportunities to improve sales, operations, or data quality?
+## Business Questions
+1. How much does the brand sell, and how do sales change from month to month?
+2. Which categories and products drive the most sales and the most units?
+3. Which stores and regions perform best, and which ones lag behind?
+4. Who are the top customers, and how often do customers buy?
+5. Which payment methods and cities contribute the most to sales?
+6. What is the average order value, and how many units does a typical order contain?
 
 ## Data
+- Source: Clothing brand retail sales dataset (fictional company)
+- Currency: Egyptian pounds (EGP)
+- Scale: 3,000 orders, 150 customers, 50 products, 6 stores, and 12,926 units sold
+- Product structure: 5 categories (Women, Men, Kids, Accessories, Shoes) and 5 brands
+- Payment methods: Cash, Credit Card, Mobile Wallet
+- Data model: a Power Pivot star schema with a sales fact table (Sales_Data_Raw) connected to the dimension tables Customer_List_Raw, Product_List_Raw, Store_List_Raw, and Calendar
+- Analytics Engine sheet: 26 PivotTables that feed all dashboard charts and cards, controlled by Month and Brand slicers
+- DAX measures: Total Sales, Total Quantity Sold, Total Orders, Total Customers, Total Products, Orders Per Customer, Average Order Value, Average Basket Size per Store, Total Net Profit, and Category Contribution (Men, Women, Kids, Accessories, Shoes)
 
-The project folder contains:
+## Dashboard Pages
 
- `Brand Sales Project.xlsx`  Excel Data Model, pivot-based dashboard pages, supporting analysis, and written insights and recommendations
- `clothing_brand_sales_raw.xlsx`  source workbook with four tables:
- `Sales_Data_Raw`  3,025 transaction-line records with order ID, date, customer, product, store, quantity, unit price, and payment method
- `Product_List_Raw`  56 product records with product name, category, brand, and price
- `Customer_List_Raw`  155 fictional customer records with name, email, phone, city, and signup date
- `Store_List_Raw`  7 store records with store name, city, and region
- `Dashboard Screenshots/`  exported images of the four dashboard pages
+### 1. Sales and Revenue
+KPI cards for Total Sales, Total Quantity Sold, and Average Order Value, plus sales by month, category, store, and region, with Month and Brand slicers.
 
-The workbook's Data Model relates sales to products, customers, stores, and a calendar table. The dashboards show 3,000 orders, 150 customers, 50 products, and six stores with sales; records in the source lists may include items with no matching sales.
 
-**Practice-data note:** The customer names, email addresses, and phone numbers in the raw workbook are fictional generated records, not real customer contact details.
+### 2. Product Performance
+Total products, the sales contribution of each category, the top 10 products by sales, and the top 10 products by quantity sold, with a Month slicer.
 
-## Dashboard pages
 
-1. **Sales & Revenue**  total sales, quantity sold, average order value, monthly sales, sales by store, category, and region; includes brand and month slicers.
-2. **Product Performance**  product count, category contribution, top products by sales, and top products by quantity.
-3. **Store Performance**  total sales and quantity, store sales ranking, and order count by store; includes month and brand slicers.
-4. **Customer Behavior**  sales and orders per customer, top customers, payment method mix, customer purchase quantities, and sales by city.
-5. **Key insights and Recommendation**  written summary of findings and proposed actions.
-6. **Analytics Engine**  supporting pivot tables and calculations for the dashboard views.
 
-## Detailed key findings
+### 3. Store Performance
+Total sales and quantity sold, top stores by sales, and total orders by store, with Month and Brand slicers.
 
-- The Sales & Revenue dashboard reports **622,246 EGP** in sales, **12,926 units** sold, and an **average order value of 207 EGP**. The supporting pivot table gives a more precise average of about **207.42 EGP per order** across **3,000 orders**.
-- Monthly sales range from about **46,207 EGP in April** to **57,190 EGP in July**. May (**56,334 EGP**) and February (**55,696 EGP**) are also among the stronger months. The pivot table contains **773.84 EGP** under a blank month category.
-- Women is the largest category by sales at **156,357 EGP (25.13%)**, followed by Men at **138,758 EGP (22.30%)**. Kids is the smallest category at **100,610 EGP (16.17%)**. Accessories contribute **18.75%** and Shoes **17.66%**.
-- Sneakers 1 is the leading product by sales at about **18,084 EGP**, roughly **2.9%** of total sales. Dress 2 leads the displayed top products by units, with **358 units**. Sales are spread across many products rather than dominated by one item.
-- Luxor Plaza has the highest store sales at about **114,472 EGP**, followed by Mansoura Center at **110,337 EGP**. Downtown Cairo is lowest at about **93,166 EGP**, around **18.6% below** Luxor Plaza.
-- North contributes about **296,281 EGP (47.6%)** of sales, South about **215,627 EGP (34.7%)**, and Delta about **110,337 EGP (17.7%)**. Delta's total is from the Mansoura Center store in the supplied dashboard data.
-- Cash (**212,253 EGP**) and Credit Card (**209,202 EGP**) are the largest payment categories, each contributing about **34%**. Mobile Wallet accounts for about **21.5%**; **67,053 EGP (10.8%)** is categorized as “Not Mentioned.”
-- The dashboard reports **150 customers** and **3,000 orders**, or **20 orders per customer** as an overall ratio. The top ten customers contribute about **103,301 EGP**, or **16.6%** of total sales. Khaled Hassan is highest among them at about **12,915 EGP**.
-- The dashboard shows six stores with sales, while the source store list has seven records; it shows 50 products while the source product list has 56 records. These differences may mean some catalog entries had no sales, but unmatched IDs should be checked before assuming that.
-- The written insights sheet contains store-order figures that differ from the supporting pivot tables and dashboard: it cites 473 orders for Downtown Cairo and 530 for Mansoura Center, while the dashboard shows 470 and 525. The narrative should be updated to match the current workbook.
 
-## Advanced recommendations
 
-1. **Prioritize stock for the strongest categories.** Women and Men together contribute about 47.4% of sales. Protect availability for their reliable sellers, but base any range expansion on gross margin, sell-through, and stockout data—not revenue share alone. Keep testing the Kids category rather than cutting it automatically; use a limited assortment or targeted promotion and compare the resulting sell-through and profit.
-2. **Protect key products and test bundles.** Maintain sensible safety stock for Sneakers 1, the leading product by sales, and Dress 2, the leading item in the displayed top products by units. Test bundles that pair these products with slower-moving complementary items. Keep a bundle only if it increases units per order and gross profit without simply discounting purchases that would have happened anyway.
-3. **Launch a focused Downtown Cairo recovery plan.** Downtown Cairo has the lowest sales and order count in the current dashboard. Have the store manager review availability of top products, size gaps, footfall, conversion, local promotions, and staffing coverage. Test one change at a time, then compare sales per visitor, conversion, and gross margin with the store's own baseline and comparable stores before changing the store's long-term plan.
-4. **Use slow-month promotions with a profit guardrail.** April and December are the lowest-sales months in the displayed year. Plan limited, targeted offers or local campaigns for these periods, prioritizing products with healthy margins or excess stock. Compare incremental gross profit and sell-through with a normal-period baseline; avoid treating one year's pattern as a permanent seasonal trend.
-5. **Build repeat purchases among high-value customers.** The top ten customers contribute about 16.6% of sales. Offer relevant early access, replenishment reminders, or loyalty benefits to repeat customers, and use product preferences to personalize recommendations. Track repeat-purchase rate, retention, and gross profit per customer so rewards do not erode margin.
-6. **Grow mobile-wallet use and improve checkout records.** Mobile Wallet already represents about 21.5% of sales, while 10.8% is categorized as “Not Mentioned.” Make mobile wallet easy to choose and test a small, time-limited incentive only if its incremental profit exceeds its cost. Train staff and validate checkout steps so every transaction receives a consistent payment-method value.
-7. **Use the store leaders as operational benchmarks.** Compare practices at Luxor Plaza and Mansoura Center with Downtown Cairo, adjusting for footfall, operating days, store size, and local inventory. Delta's sales come from one store in this dataset, so treat expansion there as a hypothesis; assess rent, demand, and profitability in a small pilot before committing to another location.
-8. **Set a monthly action review.** Review sales, orders, units, average order value, gross margin, stockouts, and returns by category and store. Assign an owner and a target to each initiative, then continue, adjust, or stop it based on measured results.
+### 4. Customer Behavior
+Total customers, total orders, orders per customer, sales by payment method, sales by city, top 10 customers by sales, and top 10 customers by quantity bought, with a Month slicer.
 
-## Tools
- Microsoft Excel (`.xlsx` source workbook)
+
+
+### 5. Key Insights and Recommendations
+A summary sheet in the workbook that pairs each main insight with a recommended action.
+
+## Key Findings
+
+### Overall performance
+- The brand generated 622,246 EGP in sales from 3,000 orders and 12,926 units, with an average order value of 207 EGP.
+- A typical order contains about 4.3 units at about 48 EGP per unit, which points to a low-priced, high-volume business.
+- Monthly sales stay in a narrow band of about 46K to 58K EGP. The strongest months are February, May, and July (about 56K to 58K), while April and December are the weakest (about 46K), roughly 20% below the best months. A December dip is unusual for a retail brand.
+
+### Categories
+- Women is the leading category with 156,357 EGP (25.13%), followed by Men with 138,758 EGP (22.30%). Together they bring in 47.4% of sales.
+- Accessories (116,641 EGP, 18.75%) and Shoes (109,881 EGP, 17.66%) follow, while Kids is the smallest category at 100,610 EGP (16.17%), about 36% below Women.
+- The gap between categories is small, so sales are well balanced across the range.
+
+### Products
+- Sales do not depend on one product. The top 10 products each earn roughly 14K to 18K EGP, and the best seller, Sneakers 1, is only about 2.9% of revenue.
+- Sneakers 1 and Sneakers 2 lead by value, while Dress 2 leads by units (358), followed by School Uniform 1 (345) and Skirt 1 (343).
+- Eight of the top 10 products by sales are also in the top 10 by quantity, including Sneakers, Dress 2, Skirt 1, and School Uniform 1. These are the core products of the brand.
+- Blouse 2 and Cardigan 2 rank by sales but not by units, which means higher prices and lower volume. Kids Jeans 1, Kids Jeans 2, and Jeans 2 rank by units but not by sales, which means lower prices and higher volume.
+- Dress 2 ranks first by units but only fourth by sales, which shows how much volume depends on price.
+
+### Stores and regions
+- Luxor Plaza is the top store with 114,472 EGP in sales, followed by Mansoura Center (110,337 EGP) and Giza Mall (102,036 EGP). Aswan Souq (101,156 EGP) and Alex Corniche (101,079 EGP) are almost identical.
+- Downtown Cairo is the weakest store with 93,166 EGP, about 19% below Luxor Plaza, and it also has the fewest orders (470).
+- Mansoura Center has the most orders (525) but ranks second in sales, while Luxor Plaza earns more with fewer orders (515). Calculated from the dashboard figures, Luxor Plaza has the highest average order value (about 222 EGP) against about 198 EGP for Downtown Cairo.
+- North accounts for 47% of sales, South for 35%, and Delta for 18%. Delta is served by a single store (Mansoura Center), yet it generates almost one fifth of sales.
+
+### Customers
+- The brand has 150 customers who place 20 orders each on average, which means repeat buying is the norm. Average spend is about 4.1K EGP per customer.
+- Sales are spread across the customer base. The top 10 customers contribute about 17% of sales, and the biggest spender (Khaled Hassan, 12,915 EGP) is about 2% of the total.
+- Cash and Credit Card each account for 34% of sales, and Mobile Wallet for 21%.
+- Cairo (171,958 EGP, about 28%), Alexandria (151,174 EGP, about 24%), and Giza (112,925 EGP, about 18%) together generate about 70% of sales. Mansoura (68,307 EGP), Tanta (43,306 EGP), and Suez (29,242 EGP) are much smaller.
+
+## Recommendations
+1. Prioritize stock and marketing for Women and Men, which bring in 47.4% of sales, and use their strong products to attract traffic. Test promotions and range expansion in Kids, the smallest category, since Kids Jeans and Kids Jacket 2 are already among the best sellers.
+2. Protect the core products. Keep Sneakers, Dress 2, Skirt 1, and School Uniform 1 always in stock, and bundle them with slower items. Use high-volume, low-price items (Kids Jeans, Jeans 2) as traffic drivers with add-on offers to raise the basket, and promote high-value items (Sneakers, Blouse 2, Cardigan 2) through upselling.
+3. Launch a turnaround plan for Downtown Cairo. It has the lowest sales, orders, and average order value. Review footfall, location, assortment, and staffing, and run local promotions and cross-sell offers to lift the basket.
+4. Replicate the Luxor Plaza model. It earns the most sales and the highest order value with fewer orders than Mansoura. Study its assortment, pricing, and sales practices, and apply them to Giza Mall, Alex Corniche, and Aswan Souq.
+5. Expand in the Delta region. One store generates 18% of sales and the most orders, which signals unmet demand. Evaluate a second location or a delivery hub covering Mansoura and Tanta, starting with a pilot.
+6. Plan seasonal campaigns. Run promotions and loyalty rewards in April and December, when sales drop about 20% below the peak, build a December holiday campaign, and stock up ahead of the strongest months (February, May, and July).
+7. Launch a loyalty or VIP program. Customers already buy 20 times on average, so tiered rewards, early access to new collections, and recognition for top spenders can raise spend per customer (about 4.1K EGP) and keep the top 10 customers, who contribute about 17% of sales.
+8. Push mobile wallet payments with cashback or small discounts to grow its 21% share, and capture the payment method on every sale so payment analysis covers all transactions.
+9. Reduce geographic concentration. Cairo, Alexandria, and Giza account for about 70% of sales, so use targeted campaigns and delivery offers to grow Tanta (43,306 EGP) and Suez (29,242 EGP).
+10. Extend reporting to profit and brand performance. The data model already includes net profit and brand fields, so review profit by category, store, and brand monthly to guide pricing and assortment decisions.
+
+## Tools Used
+- Microsoft Excel (PivotTables, PivotCharts, slicers, dashboard design)
+- Power Pivot (data model and relationships)
+- DAX (measures)
+- Power Query (data cleaning and transformation)
