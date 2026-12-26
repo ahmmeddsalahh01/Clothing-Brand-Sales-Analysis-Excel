@@ -26,21 +26,22 @@ An interactive Excel dashboard that analyzes the sales performance of a clothing
 ### 1. Sales and Revenue
 KPI cards for Total Sales, Total Quantity Sold, and Average Order Value, plus sales by month, category, store, and region, with Month and Brand slicers.
 
+![Sales and Revenue](images/Sales_&_Revenue_Page.png)
 
 ### 2. Product Performance
 Total products, the sales contribution of each category, the top 10 products by sales, and the top 10 products by quantity sold, with a Month slicer.
 
-
+![Product Performance](images/Product_Performance_Page.png)
 
 ### 3. Store Performance
 Total sales and quantity sold, top stores by sales, and total orders by store, with Month and Brand slicers.
 
-
+![Store Performance](images/Store_Performance_Page.png)
 
 ### 4. Customer Behavior
 Total customers, total orders, orders per customer, sales by payment method, sales by city, top 10 customers by sales, and top 10 customers by quantity bought, with a Month slicer.
 
-
+![Customer Behavior](images/Customer_Behavior_Page.png)
 
 ### 5. Key Insights and Recommendations
 A summary sheet in the workbook that pairs each main insight with a recommended action.
